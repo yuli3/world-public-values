@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yuli3/world-public-values/schema/world-values.schema.json",
+  "title": "World public reference values",
+  "type": "object",
+  "required": ["name", "repository", "asOf", "values"],
+  "properties": {
+    "name": { "type": "string" },
+    "repository": { "type": "string", "format": "uri" },
+    "asOf": { "type": "string", "format": "date" },
+    "note": { "type": "string" },
+    "license": { "type": "string" },
+    "values": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "country", "group", "scope", "label", "value", "number", "currency", "per", "from", "status", "basis", "url", "checked"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z]{2}-[a-z0-9-]+$" },
+          "country": { "type": "string", "pattern": "^[A-Z]{2}$", "description": "ISO 3166-1 alpha-2" },
+          "group": { "type": "string", "description": "min-wage, minijob-limit, …" },
+          "scope": { "type": "string", "description": "Where or to whom the value applies: national, a state or prefecture, an age band" },
+          "label": { "type": "string", "description": "English label" },
+          "labelLocal": { "type": "string", "description": "Label in the official language" },
+          "value": { "type": "string", "description": "Human-readable value" },
+          "number": { "type": "number", "exclusiveMinimum": 0 },
+          "currency": { "type": "string", "pattern": "^[A-Z]{3}$", "description": "ISO 4217" },
+          "per": { "enum": ["hour", "day", "week", "month", "year"] },
+          "from": { "type": "string", "format": "date" },
+          "to": { "type": "string", "format": "date" },
+          "note": { "type": "string" },
+          "status": { "enum": ["in-force", "enacted", "announced"], "description": "announced = only the official announcement was read, not the decree or notice text" },
+          "basis": { "type": "string", "description": "Law, decree, notice or official page" },
+          "url": { "type": "string", "format": "uri", "description": "Official source" },
+          "checked": { "type": "string", "format": "date" },
+          "cite": { "type": "string", "format": "uri" }
+        }
+      }
+    }
+  }
+}

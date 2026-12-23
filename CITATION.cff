@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this data, please cite it as below."
+title: "World Public Values"
+authors:
+  - name: "Oiyo Tech"
+repository-code: "https://github.com/yuli3/world-public-values"
+license: CC-BY-4.0
+version: 0.1.0
+date-released: 2026-12-23

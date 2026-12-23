@@ -1,0 +1,15 @@
+{
+  "name": "world-public-values",
+  "version": "0.1.0",
+  "description": "Official minimum wages for 11 countries and territories (KR, JP, US, GB, DE, FR, ES, TW, CA, AU, HK), each with its official source link, period and check date.",
+  "type": "module",
+  "main": "index.mjs",
+  "types": "index.d.ts",
+  "exports": { ".": { "types": "./index.d.ts", "default": "./index.mjs" }, "./data/*": "./data/*" },
+  "files": ["index.mjs", "index.d.ts", "data/", "schema/", "LICENSE", "LICENSE-DATA.md"],
+  "engines": { "node": ">=18.20" },
+  "scripts": { "build": "node scripts/build.mjs", "test": "node scripts/build.mjs --check && node scripts/check.mjs && node test.mjs" },
+  "keywords": ["minimum-wage", "open-data", "labor", "payroll", "reference-values", "smic", "mindestlohn", "national-living-wage", "mcp"],
+  "license": "MIT AND CC-BY-4.0",
+  "repository": { "type": "git", "url": "https://github.com/yuli3/world-public-values" }
+}
